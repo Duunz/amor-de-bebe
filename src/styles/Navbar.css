@@ -1,0 +1,90 @@
+:root {
+    --navbar-height: 80px;
+}
+
+.navbar {
+    height: var(--navbar-height);
+    background-color: #fafafa;
+    color: #9f99bc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #ebebeb;
+
+    /* Sticky top */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    width: 100%;
+    max-width: 1400px;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-left, .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navbar-left span, .navbar-right span {
+    cursor: pointer;
+    display: inline-block; /* Ensures transform works correctly */
+    transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.navbar-left span:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.navbar-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.navbar-logo {
+    height: calc(var(--navbar-height) * 0.9); /* 90% of navbar height */
+}
+
+.navbar-icon {
+    height: 24px; /* Adjust as needed */
+    cursor: pointer;
+}
+
+/* --- Profile Dropdown --- */
+.navbar-right {
+    position: relative; /* Needed for dropdown positioning */
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 50px; /* Position below the navbar icons */
+    right: 0;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    min-width: 150px;
+    z-index: 1100;
+    overflow: hidden;
+    border: 1px solid #ebebeb;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #333;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.dropdown-item:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}

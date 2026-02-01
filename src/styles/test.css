@@ -1,0 +1,210 @@
+/* --- Reseteo Básico y Variables de Color --- */
+:root {
+    --primary-color: #B24DFF; /* Color principal para el botón */
+    --primary-hover: #a335ff;  /* Color al pasar el mouse */
+    --bg-light: #F3F1FE;      /* Color de fondo de la imagen */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Asegura un modelo de caja consistente */
+}
+
+body, html {
+    height: 100%;
+    font-family: sans-serif; /* Buena práctica definir una fuente base */
+}
+
+/* --- Estructura Principal --- */
+.register-page {
+    display: flex;
+    min-height: 100vh; /* Usa min-height para evitar problemas en pantallas pequeñas */
+    width: 100vw;
+}
+
+/* --- Contenedor del Formulario (Izquierda) --- */
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.form-content {
+    width: 100%;
+    max-width: 450px; /* Reduje un poco para mejor estética */
+    margin: 0 auto; /* ✅ ¡CLAVE! Esto centra el formulario perfectamente */
+}
+
+.logo-image {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    width: 200px;
+    height: auto;
+}
+
+.form-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-subtitle {
+    color: grey;
+    margin-bottom: 2rem;
+}
+
+/* --- Estilos del Formulario --- */
+.register-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 1.25rem; /* Un poco más de espacio */
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.register-form input {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.register-form input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(178, 77, 255, 0.5);
+}
+
+.signin-button {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 1rem; /* Espacio arriba del botón */
+}
+
+.signin-button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* --- Contenedor de la Imagen (Derecha) --- */
+.image-container {
+    flex: 1;
+    display: flex;
+    background-color: var(--bg-light);
+}
+
+.register-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* cover es mejor para llenar el espacio sin deformar */
+}
+
+/* --- Diseño Responsivo --- */
+/* 💡 Usamos 992px como punto de ruptura, es más estándar para tablets */
+@media (max-width: 992px) {
+    .image-container {
+        display: none; /* Ocultamos la imagen en pantallas más pequeñas */
+    }
+
+    .form-container {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .logo-image {
+        position: static; /* Quitamos el posicionamiento absoluto */
+        margin-bottom: 2rem;
+        width: 180px;
+    }
+    
+    .form-content {
+      /* El margin: 0 auto; ya lo mantiene centrado si hay espacio extra */
+      max-width: 500px; /* Le damos un max-width para que no se estire demasiado en tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .form-container {
+        padding: 1.5rem; /* Menos padding en móviles muy pequeños */
+    }
+
+    .form-content h1 {
+        font-size: 2rem;
+    }
+}
+
+.redirect-link {
+    margin-top: 1.5rem;
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+.redirect-link a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* ===== Desktop layout limpio: 50/50, sin recortes y sin scroll global ===== */
+@media (min-width: 993px) {
+  html, body { height: 100%; }
+
+  .register-page {
+    height: 100vh;          /* fallback */
+    height: 100dvh;         /* corrige barras del navegador */
+    overflow: hidden;       /* sin scroll global */
+    display: flex;          /* asegura 2 columnas */
+  }
+
+  /* Cada panel vale 50% fijo y ocupa la altura completa */
+  .form-container,
+  .image-container {
+    flex: none;
+    width: 50vw;
+    height: 100%;
+  }
+
+  /* Si el formulario es más alto que el viewport, scrollea solo este panel */
+  .form-container {
+    position: relative;     /* para tu .logo-image absolute */
+    overflow: auto;
+  }
+
+  /* Marco de la imagen: centrado y con fondo */
+  .image-container {
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    background-color: var(--bg-light);
+  }
+
+  /* Imagen: que no se estire; que se vea completa y centrada */
+  .register-image {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: auto !important;       /* anula width:100% previo */
+    height: auto !important;      /* anula height:100% previo */
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+  }
+}

@@ -1,0 +1,119 @@
+/* --- Reseteo Básico y Variables de Color --- */
+:root {
+    --primary-color: #B24DFF; /* Color principal para el botón */
+    --primary-hover: #a335ff;  /* Color al pasar el mouse */
+    --bg-light: #F3F1FE;      /* Color de fondo de la imagen */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: sans-serif;
+}
+
+.register-page {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+.form-container {
+    display: flex;
+    padding: 2rem;
+    justify-content: center;
+    align-items: center;
+    width: 45%;
+}
+
+.form-content {
+    width: 85%;
+}
+
+.logo-image {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    width: 200px;
+    height: auto;   
+}
+
+.image-container {
+    display: flex;
+    width: 55%;
+    background-color: var(--bg-light);
+    align-items: center;
+    overflow: hidden;
+}
+
+.register-image {
+    width: 100%;
+    height: auto;
+}
+
+/* --- Form Content --- */
+.form-subtitle {
+    color: #5c5c5c;
+    margin-bottom: 2rem; /* Add some space before the form */
+}
+
+.form-group {
+    margin-bottom: 1.5rem; /* Space between form groups */
+}
+
+.register-form input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #5c5c5c;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+    transition: border-color 0.2s ease-in-out;
+}
+
+.register-form input:focus {
+    border-color: var(--primary-color);
+}
+
+/* Style placeholders */
+.register-form input::placeholder {
+    color: #9a9a9a;
+    opacity: 1; /* Firefox */
+}
+
+.signin-button {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.signin-button:hover {
+    background-color: var(--primary-hover);
+}
+
+.redirect-link {
+    text-align: right;
+    margin-top: 0.75rem;
+}
+
+.redirect-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.redirect-link a:hover {
+    text-decoration: underline;
+}
